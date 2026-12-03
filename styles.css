@@ -31,8 +31,8 @@ h1{margin:0;font-size:clamp(38px,6vw,58px);letter-spacing:-.055em}
 .checked-at{color:#8199b1;font-size:11px}
 .section-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:31px 0 14px}
 .section-heading h2{font-size:23px;margin:0;letter-spacing:-.035em}
-.refresh-button{border:1px solid rgba(125,187,255,.26);border-radius:12px;background:rgba(24,55,87,.65);color:#dceeff;padding:10px 14px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:.2s}
-.refresh-button:hover{background:rgba(39,84,129,.75);border-color:rgba(125,187,255,.5)}.refresh-button:disabled{opacity:.55;cursor:wait}.refresh-button span{font-size:17px;vertical-align:-1px;margin-right:4px}
+.live-indicator{display:inline-flex;align-items:center;gap:8px;padding:9px 13px;border:1px solid rgba(75,221,160,.24);border-radius:999px;background:rgba(42,174,119,.1);color:#69e0ae;font-size:11px;font-weight:800;letter-spacing:.12em}.live-indicator i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor;animation:live-pulse 1.6s ease-in-out infinite}.live-indicator.is-checking{color:#8fc5ff;border-color:rgba(125,187,255,.25);background:rgba(70,145,220,.1)}
+@keyframes live-pulse{50%{opacity:.4;box-shadow:0 0 3px currentColor}}
 .service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .service-card{min-width:0;padding:18px 19px;border:1px solid rgba(126,190,255,.16);border-radius:17px;background:rgba(12,31,54,.76);box-shadow:0 12px 35px rgba(0,0,0,.12)}
 .service-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:16px}
