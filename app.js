@@ -1,5 +1,4 @@
 const grid=document.getElementById("service-grid");
-const refreshButton=document.getElementById("refresh-button");
 const overallTitle=document.getElementById("overall-title");
 const overallDescription=document.getElementById("overall-description");
 const overallPill=document.getElementById("overall-pill");
@@ -29,7 +28,7 @@ function render(data){
  document.getElementById("uptime-state").textContent="Not yet available";
 }
 async function runChecks(){
- if(checking)return;checking=true;refreshButton.disabled=true;refreshButton.innerHTML='<span aria-hidden="true">↻</span> Checking…';
+ if(checking)return;checking=true;document.getElementById("live-indicator").classList.add("is-checking");
  try{
   const response=await fetch("/api/status",{cache:"no-store",headers:{"Accept":"application/json"}});
   if(!response.ok)throw new Error("Tracker endpoint returned HTTP "+response.status);
@@ -38,7 +37,6 @@ async function runChecks(){
   overallTitle.textContent="Tracker endpoint unavailable";overallDescription.textContent="The status-check function could not be reached. "+error.message;
   overallPill.className="status-pill status-outage";overallPill.innerHTML="<i></i> Tracker unavailable";
   grid.innerHTML='<article class="service-card"><h3>Unable to load live checks</h3><p>Deploy the Cloudflare Pages Function at /api/status and try again.</p></article>';
- }finally{checking=false;refreshButton.disabled=false;refreshButton.innerHTML='<span aria-hidden="true">↻</span> Refresh checks'}
+ }finally{checking=false;document.getElementById("live-indicator").classList.remove("is-checking")}
 }
-refreshButton.addEventListener("click",runChecks);
-runChecks();window.setInterval(runChecks,60000);
+runChecks();window.setInterval(runChecks,15000);
