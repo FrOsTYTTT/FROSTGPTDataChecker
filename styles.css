@@ -52,3 +52,30 @@ footer{text-align:center;color:#647e98;font-size:10px;letter-spacing:.13em;paddi
 *{scrollbar-width:none;}
 *::-webkit-scrollbar{width:0;height:0;opacity:0;background:transparent;}
 *::-webkit-scrollbar-thumb,*::-webkit-scrollbar-track{background:transparent;opacity:0;}
+
+/* Floating FROSTGPT assistant */
+.chat-launcher{position:fixed;right:26px;bottom:24px;z-index:20;display:flex;align-items:center;gap:10px;padding:13px 18px;border:1px solid rgba(142,202,255,.38);border-radius:999px;background:linear-gradient(115deg,#1765c7,#6846c8);color:#fff;font:700 14px "Fredoka",sans-serif;box-shadow:0 10px 35px rgba(20,105,220,.35);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.chat-launcher:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(20,105,220,.48)}
+.chat-launcher-icon{font-size:19px}.chat-launcher-hidden{display:none}
+.tracker-chat{position:fixed;right:26px;bottom:24px;z-index:21;width:min(380px,calc(100vw - 28px));height:min(550px,calc(100dvh - 48px));display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(126,190,255,.3);border-radius:22px;background:linear-gradient(155deg,#0d2440,#0a172c 72%);box-shadow:0 24px 80px rgba(0,0,0,.55),0 0 35px rgba(54,137,255,.13)}
+.tracker-chat[hidden]{display:none}
+.chat-header{display:flex;align-items:center;gap:11px;padding:15px 16px;border-bottom:1px solid rgba(126,190,255,.15);background:rgba(30,72,119,.22)}
+.chat-avatar{display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:linear-gradient(140deg,#2585e8,#7655d8);font-size:21px;box-shadow:0 0 18px rgba(70,155,255,.25)}
+.chat-heading{display:flex;flex:1;flex-direction:column;gap:3px}.chat-heading strong{font-size:14px}.chat-heading span{display:flex;align-items:center;gap:6px;color:#91abc5;font-size:11px}.chat-heading span i{width:7px;height:7px;border-radius:50%;background:#62dfa7;box-shadow:0 0 9px #62dfa7}
+.chat-close{width:32px;height:32px;border:0;border-radius:10px;background:rgba(255,255,255,.07);color:#cfe5fa;font-size:23px;cursor:pointer}
+.chat-messages{display:flex;flex:1;flex-direction:column;gap:12px;overflow-y:auto;padding:17px 14px;scrollbar-width:none}.chat-messages::-webkit-scrollbar{width:0;height:0;opacity:0}
+.chat-message{max-width:91%;padding:10px 12px;border:1px solid rgba(126,190,255,.13);border-radius:15px;overflow-wrap:anywhere}
+.assistant-message{align-self:flex-start;background:rgba(30,62,96,.72);border-top-left-radius:5px}
+.user-message{align-self:flex-end;background:linear-gradient(130deg,rgba(35,105,190,.85),rgba(94,68,166,.82));border-color:rgba(150,190,255,.2);border-top-right-radius:5px}
+.chat-message-label{display:block;margin-bottom:4px;color:#91c8ff;font-size:9px;font-weight:800;letter-spacing:.13em}
+.user-message .chat-message-label{color:#d6e6ff;text-align:right}
+.chat-message p{margin:0;color:#e5f2ff;font-size:13px;line-height:1.55;white-space:pre-wrap}
+.typing-message p{color:#9db8d3}.chat-error{border-color:rgba(255,140,154,.35)}
+.chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(126,190,255,.14);background:rgba(3,13,26,.35)}
+.chat-form input{min-width:0;flex:1;padding:12px 13px;border:1px solid rgba(126,190,255,.2);border-radius:13px;outline:none;background:rgba(5,19,35,.8);color:#eff8ff;font:13px "Fredoka",sans-serif}
+.chat-form input:focus{border-color:#65adff;box-shadow:0 0 0 3px rgba(65,145,255,.12)}
+.chat-form button{width:44px;flex:0 0 44px;border:0;border-radius:13px;background:linear-gradient(140deg,#2585e8,#7655d8);color:white;font-size:19px;cursor:pointer}
+.chat-form button:disabled{opacity:.5;cursor:wait}
+.chat-footnote{margin:0;padding:0 13px 10px;color:#718ba6;font-size:9px;text-align:center}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:640px){.chat-launcher{right:15px;bottom:15px}.tracker-chat{right:10px;bottom:10px;width:calc(100vw - 20px);height:min(560px,calc(100dvh - 20px));border-radius:19px}}
