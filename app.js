@@ -5,6 +5,31 @@ const overallPill=document.getElementById("overall-pill");
 const lastChecked=document.getElementById("last-checked");
 const symbols={site:"⌂",flash:"✧",gemini:"✦",image:"▧",speech:"♫",developer:"⌘",firebase:"◈",keys:"⚿"};
 let checking=false;
+let captchaPassed=false;
+const gate=document.getElementById("captcha-gate");
+const captchaMessage=document.getElementById("captcha-message");
+function showCaptchaError(message){captchaMessage.textContent=message;}
+async function verifyCaptcha(token){
+ if(!token)return;
+ showCaptchaError("Verifying…");
+ try{
+  const response=await fetch("/api/captcha",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({token})});
+  const result=await response.json();
+  if(!response.ok||!result.success)throw new Error(result.message||"Verification failed. Please try again.");
+  captchaPassed=true;document.body.classList.remove("captcha-gate-visible");document.body.classList.add("captcha-passed");
+  runChecks();
+ }catch(error){showCaptchaError(error.message);if(window.turnstile)window.turnstile.reset();}
+}
+async function initializeCaptcha(){
+ try{
+  const response=await fetch("/api/captcha-config",{cache:"no-store"});
+  const config=await response.json();
+  if(!response.ok||!config.siteKey){showCaptchaError("CAPTCHA is not configured yet. The tracker is locked until the site owner adds the Turnstile keys.");return;}
+  const script=document.createElement("script");script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";script.async=true;script.defer=true;
+  script.onload=()=>window.turnstile.render("#turnstile-widget",{sitekey:config.siteKey,theme:"dark",callback:verifyCaptcha,"error-callback":()=>showCaptchaError("Security check failed to load. Please refresh the page."),"expired-callback":()=>showCaptchaError("Verification expired. Please complete the check again.")});
+  script.onerror=()=>showCaptchaError("Could not load the security check. Please refresh the page.");document.head.appendChild(script);
+ }catch(error){showCaptchaError("Could not start the security check. Please refresh the page.");}
+}
 const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function statusClass(status){return status==="Operational"?"status-operational":status==="Degraded"?"status-degraded":status==="Outage"?"status-outage":status==="Verification unavailable"?"status-unavailable":"status-pending"}
 function render(data){
@@ -39,4 +64,4 @@ async function runChecks(){
   grid.innerHTML='<article class="service-card"><h3>Unable to load live checks</h3><p>Deploy the Cloudflare Pages Function at /api/status and try again.</p></article>';
  }finally{checking=false;document.getElementById("live-indicator").classList.remove("is-checking")}
 }
-runChecks();window.setInterval(runChecks,15000);
+window.setInterval(()=>{if(captchaPassed)runChecks()},15000);
