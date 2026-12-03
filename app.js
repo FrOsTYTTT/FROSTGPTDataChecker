@@ -64,4 +64,4 @@ async function runChecks(){
   grid.innerHTML='<article class="service-card"><h3>Unable to load live checks</h3><p>Deploy the Cloudflare Pages Function at /api/status and try again.</p></article>';
  }finally{checking=false;document.getElementById("live-indicator").classList.remove("is-checking")}
 }
-window.setInterval(()=>{if(captchaPassed)runChecks()},15000);
+window.setInterval(runChecks,15000);
