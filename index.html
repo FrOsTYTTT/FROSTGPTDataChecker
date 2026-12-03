@@ -46,7 +46,7 @@
 
     <div class="section-heading">
       <div><p class="eyebrow">LIVE MONITORING</p><h2>Service status</h2></div>
-      <button class="refresh-button" id="refresh-button" type="button"><span aria-hidden="true">↻</span> Refresh checks</button>
+      <span class="live-indicator" id="live-indicator"><i></i> LIVE</span>
     </div>
 
     <section class="service-grid" id="service-grid" aria-live="polite">
@@ -54,7 +54,7 @@
     </section>
 
     <section class="tracker-meta">
-      <div><span class="meta-label">Automatic refresh</span><strong>Every 60 seconds</strong></div>
+      <div><span class="meta-label">Live updates</span><strong>Every 15 seconds</strong></div>
       <div><span class="meta-label">Monitoring mode</span><strong>Live endpoint checks</strong></div>
       <div><span class="meta-label">Historical uptime</span><strong id="uptime-state">Not yet available</strong></div>
     </section>
