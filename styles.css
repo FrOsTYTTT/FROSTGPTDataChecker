@@ -48,3 +48,12 @@ footer{text-align:center;color:#647e98;font-size:10px;letter-spacing:.13em;paddi
 @keyframes logo-in{to{opacity:1;transform:translateY(-4px) scale(1)}}@keyframes left-in{to{opacity:1;transform:translate(0,-50%)}}@keyframes right-in{to{opacity:1;transform:translate(0,-50%)}}@keyframes caption-in{0%{opacity:0;transform:translate(calc(-50% - 100vw),0)}18%{opacity:1}100%{opacity:1;transform:translate(-50%,0)}}@keyframes intro-exit{to{opacity:0;visibility:hidden}}@keyframes home-in{to{opacity:1;transform:translateY(0)}}
 @media(max-width:640px){.tracker-home{padding:34px 16px 26px}.overview{align-items:flex-start;flex-direction:column;padding:19px}.overview-side{align-items:flex-start}.service-grid{grid-template-columns:1fr}.section-heading{align-items:flex-start;flex-direction:column}.refresh-button{width:100%}.tracker-meta{grid-template-columns:1fr}.notice{padding:13px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important}.frost-intro{display:none}.tracker-home{opacity:1;transform:none}}
+
+/* CAPTCHA access gate */
+body:not(.captcha-passed) .tracker-home{display:none}
+.captcha-gate{display:none;position:fixed;inset:0;z-index:20;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 35%,rgba(42,125,255,.2),transparent 48%),rgba(4,13,25,.97);backdrop-filter:blur(14px)}
+body.captcha-gate-visible .captcha-gate{display:grid}
+.captcha-card{width:min(440px,100%);padding:34px 28px;text-align:center;border:1px solid rgba(126,190,255,.23);border-radius:24px;background:linear-gradient(145deg,rgba(14,43,72,.98),rgba(15,23,49,.98));box-shadow:0 24px 90px rgba(0,0,0,.4)}
+.captcha-logo{width:54px;height:54px;margin-bottom:14px;filter:drop-shadow(0 0 18px rgba(65,180,255,.35))}
+.captcha-card h2{margin:0 0 9px;font-size:27px;letter-spacing:-.04em}.captcha-card>p:not(.eyebrow):not(.captcha-message){margin:0 auto 22px;color:#a9bfd4;font-size:13px;line-height:1.6;max-width:330px}
+.turnstile-widget{display:flex;justify-content:center;min-height:66px}.captcha-message{min-height:18px;margin:14px 0 0;color:#9bb4cc;font-size:11px;line-height:1.5}
