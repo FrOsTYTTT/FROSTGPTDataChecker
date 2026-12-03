@@ -75,7 +75,24 @@ const chatForm=document.getElementById("chat-form");
 const chatInput=document.getElementById("chat-input");
 const chatMessages=document.getElementById("chat-messages");
 const chatSend=document.getElementById("chat-send");
+const thinkingToggle=document.getElementById("chat-settings-toggle");
+const thinkingPanel=document.getElementById("chat-settings");
+const thinkingSelect=document.getElementById("thinking-level");
+const thinkingApply=document.getElementById("thinking-apply");
 const chatHistory=[];
+const allowedThinkingLevels=["low","medium","high","extreme"];
+let activeThinkingLevel="medium";
+try{
+ const savedThinkingLevel=localStorage.getItem("frostgpt_tracker_thinking_level");
+ if(allowedThinkingLevels.includes(savedThinkingLevel))activeThinkingLevel=savedThinkingLevel;
+}catch(error){}
+thinkingSelect.value=activeThinkingLevel;
+function updateThinkingLabel(){thinkingToggle.textContent="Thinking: "+activeThinkingLevel.charAt(0).toUpperCase()+activeThinkingLevel.slice(1)}
+updateThinkingLabel();
+function setThinkingPanel(open){
+ thinkingPanel.hidden=!open;
+ thinkingToggle.setAttribute("aria-expanded",String(open));
+}
 function setChatOpen(open){
  chatPanel.hidden=!open;chatLauncher.setAttribute("aria-expanded",String(open));
  chatLauncher.classList.toggle("chat-launcher-hidden",open);
@@ -91,6 +108,13 @@ function addChatMessage(role,text){
 }
 chatLauncher.addEventListener("click",()=>setChatOpen(true));
 chatClose.addEventListener("click",()=>setChatOpen(false));
+thinkingToggle.addEventListener("click",()=>setThinkingPanel(thinkingPanel.hidden));
+thinkingApply.addEventListener("click",()=>{
+ activeThinkingLevel=thinkingSelect.value;
+ try{localStorage.setItem("frostgpt_tracker_thinking_level",activeThinkingLevel)}catch(error){}
+ updateThinkingLabel();
+ setThinkingPanel(false);
+});
 chatForm.addEventListener("submit",async event=>{
  event.preventDefault();
  const message=chatInput.value.trim();if(!message||chatSend.disabled)return;
@@ -99,7 +123,7 @@ chatForm.addEventListener("submit",async event=>{
  const typing=addChatMessage("assistant","Thinking…");typing.classList.add("typing-message");
  chatSend.disabled=true;chatInput.disabled=true;
  try{
-  const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({messages:chatHistory.slice(-12),checks:latestChecks})});
+  const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({messages:chatHistory.slice(-12),checks:latestChecks,thinkingLevel:activeThinkingLevel})});
   const result=await response.json();
   if(!response.ok)throw new Error(result.error||"The assistant couldn't respond right now.");
   typing.querySelector("p").textContent=result.reply;
