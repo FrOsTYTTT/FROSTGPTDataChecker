@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071525">
+  <meta name="description" content="FROSTGPT Data Tracker — a public data verification and system status project.">
+  <title>FROSTGPT™ Data Tracker</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <section class="frost-intro" aria-label="FROSTGPT Data Tracker introduction">
+    <div class="frost-intro-stage">
+      <span class="frost-intro-word frost-intro-word-left">FrOsT</span>
+      <img class="frost-intro-logo" src="./icon.svg" alt="">
+      <span class="frost-intro-word frost-intro-word-right">AI</span>
+      <span class="frost-intro-caption">Data Tracker</span>
+    </div>
+  </section>
+  <main class="tracker-home">
+    <img src="./icon.svg" alt="" class="tracker-logo">
+    <p class="eyebrow">FROSTGPT™</p>
+    <h1>Data Tracker</h1>
+    <p class="subtitle">A public project for checking and verifying FROSTGPT system data.</p>
+    <div class="status-card">
+      <span class="status-dot" aria-hidden="true"></span>
+      <div><strong>Tracker initialized</strong><p>The status dashboard is being prepared.</p></div>
+    </div>
+    <footer>FROSTGPT™ Data Tracker</footer>
+  </main>
+  <script>
+    window.setTimeout(() => document.body.classList.add("intro-finished"), 6000);
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+      document.body.classList.add("intro-finished");
+  </script>
+</body>
+</html>
