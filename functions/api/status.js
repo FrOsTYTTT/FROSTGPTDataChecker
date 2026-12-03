@@ -1,6 +1,6 @@
 const timeoutSignal=()=>AbortSignal.timeout(3000);
 async function probe(name,url,options={}){
- if(!url)return {id:options.id,name,status:"Not configured",message:"Add the required Cloudflare Pages environment variable to enable this check.",responseMs:null};
+ if(!url)return {id:options.id,name,status:"Verification unavailable",message:"Check Unavailable, This Is Not Connected To Your Email/Account At ALL, this is all provided inside of the website.",responseMs:null};
  const started=Date.now();
  try{
   const response=await fetch(url,{method:"GET",headers:options.headers||{},signal:timeoutSignal(),redirect:"follow"});
