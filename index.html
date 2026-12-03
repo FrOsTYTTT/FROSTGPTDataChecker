@@ -70,6 +70,18 @@
     <header class="chat-header">
       <div class="chat-avatar">❄</div>
       <div class="chat-heading"><strong>FROSTGPT Assistant</strong><span><i></i> Tracker support · Gemini</span></div>
+      <button class="chat-settings-toggle" id="chat-settings-toggle" type="button" aria-expanded="false" aria-controls="chat-settings">Thinking: Medium</button>
+      <section class="chat-settings" id="chat-settings" aria-label="Assistant thinking settings" hidden>
+        <label for="thinking-level">Thinking level</label>
+        <select id="thinking-level">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+          <option value="extreme">Extreme</option>
+        </select>
+        <p>Higher levels may take longer and can still make mistakes. Extreme uses the highest level supported by this model.</p>
+        <button class="thinking-apply" id="thinking-apply" type="button">Apply</button>
+      </section>
       <button class="chat-close" id="chat-close" type="button" aria-label="Close chat">×</button>
     </header>
     <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions">
