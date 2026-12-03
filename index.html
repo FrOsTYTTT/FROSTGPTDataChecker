@@ -61,6 +61,27 @@
     <p class="uptime-note">Historical uptime will appear when persistent monitoring storage is connected. This dashboard does not invent uptime percentages from a single check.</p>
     <footer>FROSTGPT™ DATA TRACKER <span>•</span> Public service information</footer>
   </main>
+
+  <button class="chat-launcher" id="chat-launcher" type="button" aria-label="Open FROSTGPT assistant" aria-expanded="false" aria-controls="tracker-chat">
+    <span class="chat-launcher-icon">✦</span><span class="chat-launcher-label">Ask FROSTGPT</span>
+  </button>
+  <section class="tracker-chat" id="tracker-chat" aria-label="FROSTGPT Tracker Assistant" hidden>
+    <header class="chat-header">
+      <div class="chat-avatar">❄</div>
+      <div class="chat-heading"><strong>FROSTGPT Assistant</strong><span><i></i> Tracker support · Gemini</span></div>
+      <button class="chat-close" id="chat-close" type="button" aria-label="Close chat">×</button>
+    </header>
+    <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions">
+      <div class="chat-message assistant-message"><span class="chat-message-label">FROSTGPT</span><p>Hey! I'm the Data Tracker assistant. Ask me about service statuses, checks, or what a warning means.</p></div>
+    </div>
+    <form class="chat-form" id="chat-form">
+      <label class="sr-only" for="chat-input">Message FROSTGPT</label>
+      <input id="chat-input" name="message" type="text" maxlength="1200" placeholder="Ask about the tracker…" autocomplete="off" required>
+      <button id="chat-send" type="submit" aria-label="Send message">➤</button>
+    </form>
+    <p class="chat-footnote">AI responses can be inaccurate. Don't share passwords or API keys.</p>
+  </section>
+
   <script src="./app.js" defer></script>
 </body>
 </html>
