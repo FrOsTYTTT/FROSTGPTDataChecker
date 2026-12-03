@@ -48,4 +48,7 @@ footer{text-align:center;color:#647e98;font-size:10px;letter-spacing:.13em;paddi
 @keyframes logo-in{to{opacity:1;transform:translateY(-4px) scale(1)}}@keyframes left-in{to{opacity:1;transform:translate(0,-50%)}}@keyframes right-in{to{opacity:1;transform:translate(0,-50%)}}@keyframes caption-in{0%{opacity:0;transform:translate(calc(-50% - 100vw),0)}18%{opacity:1}100%{opacity:1;transform:translate(-50%,0)}}@keyframes intro-exit{to{opacity:0;visibility:hidden}}@keyframes home-in{to{opacity:1;transform:translateY(0)}}
 @media(max-width:640px){.tracker-home{padding:34px 16px 26px}.overview{align-items:flex-start;flex-direction:column;padding:19px}.overview-side{align-items:flex-start}.service-grid{grid-template-columns:1fr}.section-heading{align-items:flex-start;flex-direction:column}.refresh-button{width:100%}.tracker-meta{grid-template-columns:1fr}.notice{padding:13px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important}.frost-intro{display:none}.tracker-home{opacity:1;transform:none}}
-
+/* Keep scrolling enabled while making every scrollbar invisible. */
+*{scrollbar-width:none;}
+*::-webkit-scrollbar{width:0;height:0;opacity:0;background:transparent;}
+*::-webkit-scrollbar-thumb,*::-webkit-scrollbar-track{background:transparent;opacity:0;}
