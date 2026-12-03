@@ -5,10 +5,11 @@ const overallPill=document.getElementById("overall-pill");
 const lastChecked=document.getElementById("last-checked");
 const symbols={site:"⌂",flash:"✧",gemini:"✦",image:"▧",speech:"♫",developer:"⌘",firebase:"◈",keys:"⚿"};
 let checking=false;
+let latestChecks=[];
 let captchaPassed=false;
 const gate=document.getElementById("captcha-gate");
 const captchaMessage=document.getElementById("captcha-message");
-function showCaptchaError(message){captchaMessage.textContent=message;}
+function showCaptchaError(message){if(captchaMessage)captchaMessage.textContent=message;}
 async function verifyCaptcha(token){
  if(!token)return;
  showCaptchaError("Verifying…");
@@ -24,16 +25,16 @@ async function initializeCaptcha(){
  try{
   const response=await fetch("/api/captcha-config",{cache:"no-store"});
   const config=await response.json();
-  if(!response.ok||!config.siteKey){showCaptchaError("CAPTCHA is not configured yet. The tracker is locked until the site owner adds the Turnstile keys.");return;}
+  if(!response.ok||!config.siteKey){showCaptchaError("CAPTCHA is not configured.");return;}
   const script=document.createElement("script");script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";script.async=true;script.defer=true;
-  script.onload=()=>window.turnstile.render("#turnstile-widget",{sitekey:config.siteKey,theme:"dark",callback:verifyCaptcha,"error-callback":()=>showCaptchaError("Security check failed to load. Please refresh the page."),"expired-callback":()=>showCaptchaError("Verification expired. Please complete the check again.")});
-  script.onerror=()=>showCaptchaError("Could not load the security check. Please refresh the page.");document.head.appendChild(script);
- }catch(error){showCaptchaError("Could not start the security check. Please refresh the page.");}
+  script.onload=()=>window.turnstile.render("#turnstile-widget",{sitekey:config.siteKey,theme:"dark",callback:verifyCaptcha,"error-callback":()=>showCaptchaError("Security check failed to load."),"expired-callback":()=>showCaptchaError("Verification expired.")});
+  script.onerror=()=>showCaptchaError("Could not load the security check.");document.head.appendChild(script);
+ }catch(error){showCaptchaError("Could not start the security check.");}
 }
 const escapeHtml=value=>String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function statusClass(status){return status==="Operational"?"status-operational":status==="Degraded"?"status-degraded":status==="Outage"?"status-outage":status==="Verification unavailable"?"status-unavailable":"status-pending"}
 function render(data){
- const items=data.checks||[];
+ const items=data.checks||[];latestChecks=items;
  grid.innerHTML=items.map(item=>`<article class="service-card">
   <div class="service-top"><span class="service-symbol">${symbols[item.id]||"•"}</span><span class="status-pill ${statusClass(item.status)}"><i></i>${escapeHtml(item.status)}</span></div>
   <h3>${escapeHtml(item.name)}</h3><p>${escapeHtml(item.message)}</p>
@@ -65,3 +66,49 @@ async function runChecks(){
  }finally{checking=false;document.getElementById("live-indicator").classList.remove("is-checking")}
 }
 window.setInterval(runChecks,3000);
+
+/* FROSTGPT Tracker Assistant */
+const chatLauncher=document.getElementById("chat-launcher");
+const chatPanel=document.getElementById("tracker-chat");
+const chatClose=document.getElementById("chat-close");
+const chatForm=document.getElementById("chat-form");
+const chatInput=document.getElementById("chat-input");
+const chatMessages=document.getElementById("chat-messages");
+const chatSend=document.getElementById("chat-send");
+const chatHistory=[];
+function setChatOpen(open){
+ chatPanel.hidden=!open;chatLauncher.setAttribute("aria-expanded",String(open));
+ chatLauncher.classList.toggle("chat-launcher-hidden",open);
+ if(open)chatInput.focus();else chatLauncher.focus();
+}
+function addChatMessage(role,text){
+ const article=document.createElement("article");
+ article.className="chat-message "+(role==="user"?"user-message":"assistant-message");
+ const label=document.createElement("span");label.className="chat-message-label";label.textContent=role==="user"?"YOU":"FROSTGPT";
+ const paragraph=document.createElement("p");paragraph.textContent=text;
+ article.append(label,paragraph);chatMessages.appendChild(article);chatMessages.scrollTop=chatMessages.scrollHeight;
+ return article;
+}
+chatLauncher.addEventListener("click",()=>setChatOpen(true));
+chatClose.addEventListener("click",()=>setChatOpen(false));
+chatForm.addEventListener("submit",async event=>{
+ event.preventDefault();
+ const message=chatInput.value.trim();if(!message||chatSend.disabled)return;
+ chatInput.value="";addChatMessage("user",message);
+ chatHistory.push({role:"user",text:message});
+ const typing=addChatMessage("assistant","Thinking…");typing.classList.add("typing-message");
+ chatSend.disabled=true;chatInput.disabled=true;
+ try{
+  const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({messages:chatHistory.slice(-12),checks:latestChecks})});
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error||"The assistant couldn't respond right now.");
+  typing.querySelector("p").textContent=result.reply;
+  typing.classList.remove("typing-message");
+  chatHistory.push({role:"model",text:result.reply});
+ }catch(error){
+  typing.querySelector("p").textContent=error.message;
+  typing.classList.add("chat-error");
+ }finally{
+  chatSend.disabled=false;chatInput.disabled=false;chatInput.focus();chatMessages.scrollTop=chatMessages.scrollHeight;
+ }
+});
