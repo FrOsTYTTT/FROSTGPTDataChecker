@@ -19,6 +19,17 @@
     </div>
   </section>
 
+  <section class="captcha-gate" id="captcha-gate" aria-labelledby="captcha-title">
+    <div class="captcha-card">
+      <img src="./icon.svg" alt="" class="captcha-logo">
+      <p class="eyebrow">SECURITY CHECK</p>
+      <h2 id="captcha-title">Verify you’re human</h2>
+      <p>Complete the quick security check to access the FROSTGPT Data Tracker.</p>
+      <div id="turnstile-widget" class="turnstile-widget"></div>
+      <p id="captcha-message" class="captcha-message" role="status">Loading security check…</p>
+    </div>
+  </section>
+
   <main class="tracker-home">
     <header class="hero">
       <img src="./icon.svg" alt="" class="tracker-logo">
@@ -63,9 +74,11 @@
   </main>
   <script src="./app.js" defer></script>
   <script>
-    window.setTimeout(() => document.body.classList.add("intro-finished"), 6000);
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+    window.setTimeout(() => { document.body.classList.add("intro-finished","captcha-gate-visible"); initializeCaptcha(); }, 6000);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.body.classList.add("intro-finished");
+      window.setTimeout(() => { document.body.classList.add("captcha-gate-visible"); initializeCaptcha(); }, 0);
+    }
   </script>
 </body>
 </html>
